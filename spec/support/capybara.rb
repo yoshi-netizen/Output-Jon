@@ -21,6 +21,9 @@ end
 # --- CI/ローカル直接実行用ドライバ：その場でChromeを起動 ---
 Capybara.register_driver :headless_chrome do |app|        # :headless_chrome という名前で別のドライバを登録
   options = Selenium::WebDriver::Chrome::Options.new      # 同じくオプションの入れ物を作る
+  # Chrome 158 では Capybara 3.40.0 の reset! が失敗するため、Chrome 157 に固定する
+  # Capybara の修正版が出たら削除する（https://github.com/teamcapybara/capybara/issues/2865）
+  options.browser_version = "157"
   options.add_argument("--headless=new")                  # ヘッドレスで起動（Chrome現行の推奨形）
   options.add_argument("--no-sandbox")                    # サンドボックス無効化（CIランナーで必要）
   options.add_argument("--disable-gpu")                   # GPU無効
